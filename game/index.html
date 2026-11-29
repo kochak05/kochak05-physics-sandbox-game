@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash Yard — Physics Sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10161d; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f4f7fa; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  header { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #1d2733; border-bottom: 2px solid #31404f; flex-wrap: wrap; }
+  header h1 { font-size: 20px; margin: 0; letter-spacing: 1px; }
+  header h1 span { color: #ffd94d; }
+  .stat { background: #111a22; border: 1px solid #31404f; border-radius: 8px; padding: 5px 10px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .stat b { color: #ffd94d; }
+  button { cursor: pointer; border: 1px solid #31404f; background: #252b38; color: #f4f7fa; border-radius: 8px; padding: 6px 11px; font-size: 14px; font-weight: 600; }
+  button:hover { border-color: #ffd94d; }
+  button.active { background: #ffd94d; color: #1d2733; border-color: #ffd94d; }
+  #toolbar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #1d2733; border-bottom: 2px solid #31404f; flex-wrap: wrap; }
+  #toolbar .group-label { font-size: 12px; font-weight: 700; color: #9fb0c0; text-transform: uppercase; letter-spacing: 1px; }
+  #tools, #presets { display: flex; gap: 6px; flex-wrap: wrap; }
+  #hint { font-size: 13px; color: #9fb0c0; margin-left: auto; }
+  #stage { flex: 1; display: flex; align-items: center; justify-content: center; background: #10161d; min-height: 0; }
+  #game { display: block; touch-action: none; border-radius: 4px; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>CRASH <span>YARD</span></h1>
+    <div class="stat" id="score">Score 0</div>
+    <div class="stat" id="goals">Goals 0</div>
+    <div class="stat" id="parts">Parts 0</div>
+    <button type="button" id="pause">⏸ Pause</button>
+    <button type="button" id="gravity">Gravity: Down</button>
+    <button type="button" id="wind">Wind: Off</button>
+    <button type="button" id="slow">Slow-mo: Off</button>
+    <button type="button" id="clear">↺ Rebuild</button>
+  </header>
+  <div id="toolbar">
+    <span class="group-label">Build</span>
+    <div id="tools"></div>
+    <span class="group-label">Scenes</span>
+    <div id="presets"></div>
+    <span id="hint">Drag to build a wooden beam</span>
+  </div>
+  <div id="stage"><canvas id="game" aria-label="Crash Yard: a physics sandbox. Build beams, crates, wheels and ropes, fire the cannon, and drop balls in the pink goal."></canvas></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
